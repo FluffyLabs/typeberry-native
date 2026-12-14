@@ -56,9 +56,6 @@ function assertCurrentVersion(actual, location) {
 }
 
 function updateNativeDependencies(pkg, location) {
-  // The workspace root links local builds with file: dependencies.
-  if (pkg.name === rootPackage.name) return;
-
   for (const dependency of nativePackages) {
     if (pkg.optionalDependencies?.[dependency] !== undefined) {
       assertCurrentVersion(

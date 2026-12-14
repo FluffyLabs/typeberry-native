@@ -1,6 +1,6 @@
 {
   "name": "@typeberry/native-workspace",
-  "version": "0.5.1",
+  "version": "0.6.0",
   "description": "Native libraries for typeberry.",
   "workspaces": [
     "bandersnatch",
@@ -21,8 +21,8 @@
   "author": "Fluffy Labs",
   "license": "MPL-2.0",
   "optionalDependencies": {
-    "@typeberry/bandersnatch-native-darwin-arm64": "file:bandersnatch/npm/darwin-arm64",
-    "@typeberry/bandersnatch-native-linux-x64-gnu": "file:bandersnatch/npm/linux-x64-gnu"
+    "@typeberry/bandersnatch-native-darwin-arm64": "0.6.0",
+    "@typeberry/bandersnatch-native-linux-x64-gnu": "0.6.0"
   },
   "devDependencies": {
     "@rollup/plugin-wasm": "^6.3.0",

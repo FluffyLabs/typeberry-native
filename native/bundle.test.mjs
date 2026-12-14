@@ -5,8 +5,20 @@ import { join } from "node:path";
 import { test } from "node:test";
 import { pathToFileURL } from "node:url";
 import { bandersnatch, ed25519, initAll, reedSolomon } from "../dist/index.js";
+import bundle from "../dist/package.json" with { type: "json" };
+import workspace from "../package.json" with { type: "json" };
+import darwin from "../bandersnatch/npm/darwin-arm64/package.json" with { type: "json" };
+import linux from "../bandersnatch/npm/linux-x64-gnu/package.json" with { type: "json" };
 
 await initAll();
+
+test("optional native packages use the exact release version", () => {
+  for (const platform of [darwin, linux]) {
+    assert.equal(platform.version, bundle.version);
+    assert.equal(bundle.optionalDependencies[platform.name], platform.version);
+    assert.equal(workspace.optionalDependencies[platform.name], platform.version);
+  }
+});
 
 test("native and standalone WASM bundles produce the same JAM seal", async (t) => {
   assert.equal(bandersnatch.isNativeBinding(), true, bandersnatch.getNativeBindingError());
