@@ -1,4 +1,4 @@
-import type * as WasmBinding from "../wasm-binding/pkg/bandersnatch_wasm";
+import type * as WasmBinding from "../wasm-binding/pkg/bandersnatch_wasm.js";
 import type { NativeBinding } from "./native.js";
 
 type WasmBindingType = typeof WasmBinding;
@@ -21,7 +21,7 @@ async function loadNativeBinding(): Promise<NativeBinding | null> {
 
   try {
     const native = await import("./native.js");
-    return native.loadNativeBinding();
+    return await native.loadNativeBinding();
   } catch (e) {
     nativeBindingError = `${e}`;
     return null;

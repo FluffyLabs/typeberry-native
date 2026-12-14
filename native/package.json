@@ -20,7 +20,7 @@
     "url": "https://github.com/FluffyLabs/typeberry-native"
   },
   "engines": {
-    "node": ">=18"
+    "node": "^22.14.0 || >=23.6.0"
   },
   "optionalDependencies": {
     "@typeberry/bandersnatch-native-darwin-arm64": "0.5.1",

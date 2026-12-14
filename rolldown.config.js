@@ -24,15 +24,13 @@ function resolveLocalPackages() {
 
 export default defineConfig({
   input: 'native/index.ts',
-  external: [/^@typeberry\/.*-native-.*$/],
+  external: ['module', /^@typeberry\/.*-native-.*$/],
   plugins: [
     resolveLocalPackages(),
     wasm({
-      maxFileSize: 100000000
-    }), 
-    dts({
-      resolve: true, // bundle all dependencies
-    })
+      targetEnv: 'auto-inline'
+    }),
+    dts({ generator: 'oxc' })
   ],
   output: {
     dir: 'dist',

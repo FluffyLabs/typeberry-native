@@ -4,12 +4,15 @@ version = "0.5.1"
 edition = "2024"
 
 [dependencies]
+# JAM requires 96-byte IETF seals and the original Bandersnatch transcript.
 ark-vrf = { version = "0.2.2", features = [
     "bandersnatch",
     "ring",
 ] }
-hex = "0.4.3"
-getrandom = { version = "0.2", features = ["js"] }
+
+# Enable the browser backend for the getrandom version used by ark-vrf.
+[target.'cfg(all(target_arch = "wasm32", target_os = "unknown"))'.dependencies]
+getrandom = { version = "0.2.17", features = ["js"] }
 
 [dev-dependencies]
 hex = "0.4.3"

@@ -1,3 +1,6 @@
 [workspace]
 members = ["core", "wasm-binding", "native-binding"]
-resolver = "2"
+resolver = "3"
+
+[profile.release]
+lto = true
