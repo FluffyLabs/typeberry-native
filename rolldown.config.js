@@ -7,7 +7,11 @@ import { resolve } from 'path';
 function resolveLocalPackages() {
   return {
     name: 'resolve-local-packages',
-    resolveId(id) {
+    resolveId(id, importer) {
+      // The published bundle embeds the WASM instead of shipping a sibling file.
+      if (id === './local-wasm.js' && importer === resolve('./bandersnatch/src/index.ts')) {
+        return resolve('./bandersnatch/wasm-binding/pkg/bandersnatch_wasm_bg.wasm');
+      }
       if (id === '@typeberry/bandersnatch') {
         return resolve('./bandersnatch/src/index.ts');
       }

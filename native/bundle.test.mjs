@@ -20,6 +20,28 @@ test("optional native packages use the exact release version", () => {
   }
 });
 
+test("Bandersnatch init() loads local WASM in Node without the native package", async (t) => {
+  const dir = await mkdtemp(join(tmpdir(), "bandersnatch-"));
+  t.after(() => rm(dir, { recursive: true, force: true }));
+  for (const path of [
+    "bandersnatch/package.json",
+    "bandersnatch/dist",
+    "bandersnatch/wasm-binding/pkg",
+    "dist",
+  ]) {
+    await cp(new URL(`../${path}`, import.meta.url), join(dir, path), { recursive: true });
+  }
+  const standalone = await import(pathToFileURL(join(dir, "bandersnatch/dist/index.js")));
+  const bundled = await import(pathToFileURL(join(dir, "dist/index.js")));
+  const seed = new Uint8Array(32);
+  const expected = new Uint8Array(bandersnatch.derivePublicKey(seed));
+  for (const init of [standalone.default, bundled.bandersnatch.default]) {
+    const api = await init();
+    assert.equal(api.isNativeBinding(), false);
+    assert.deepEqual(api.derivePublicKey(seed), expected);
+  }
+});
+
 test("native and standalone WASM bundles produce the same JAM seal", async (t) => {
   assert.equal(bandersnatch.isNativeBinding(), true, bandersnatch.getNativeBindingError());
 
