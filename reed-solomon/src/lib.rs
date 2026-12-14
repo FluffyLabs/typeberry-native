@@ -1,8 +1,7 @@
-use reed_solomon::Error;
-use reed_solomon::ReedSolomonDecoder;
-use reed_solomon::ReedSolomonEncoder;
+use reed_solomon_simd::Error;
+use reed_solomon_simd::ReedSolomonDecoder;
+use reed_solomon_simd::ReedSolomonEncoder;
 use wasm_bindgen::prelude::wasm_bindgen;
-use web_sys::js_sys;
 
 /// Collection of shards (either input or output).
 ///

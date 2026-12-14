@@ -10,7 +10,7 @@ import reedSolomonInit from "@typeberry/reed-solomon";
 import reedSolomonWasm from "../reed-solomon/pkg/reed_solomon_wasm_bg.wasm";
 
 
-export async function initAll() {
+export async function initAll(): Promise<void> {
   await init.bandersnatch();
   await init.ed25519();
   await init.reedSolomon();
@@ -26,7 +26,11 @@ function initOnce<T>(doInit: () => Promise<T>) {
   };
 }
 
-export const init = {
+export const init: {
+  bandersnatch: () => ReturnType<typeof bandersnatchInit>;
+  ed25519: () => ReturnType<typeof ed25519Init>;
+  reedSolomon: () => ReturnType<typeof reedSolomonInit>;
+} = {
   bandersnatch: initOnce(async () => await bandersnatchInit({ module_or_path: await bandersnatchWasm() })),
   ed25519: initOnce(async () => await ed25519Init({ module_or_path: await ed25519Wasm() })),
   reedSolomon: initOnce(async () => await reedSolomonInit({ module_or_path: await reedSolomonWasm() })),

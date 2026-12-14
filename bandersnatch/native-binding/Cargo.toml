@@ -1,6 +1,6 @@
 [package]
 name = "bandersnatch-native"
-version = "0.5.1"
+version = "0.6.0"
 edition = "2024"
 
 [lib]
@@ -8,11 +8,8 @@ crate-type = ["cdylib"]
 
 [dependencies]
 bandersnatch-core = { path = "../core" }
-napi = { version = "2", features = ["napi4"] }
-napi-derive = "2"
+napi = { version = "3.17.0", features = ["napi10"] }
+napi-derive = "3.8.0"
 
 [build-dependencies]
-napi-build = "2"
-
-[profile.release]
-lto = true
+napi-build = "2.7.0"

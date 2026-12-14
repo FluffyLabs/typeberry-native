@@ -1,4 +1,5 @@
-import type * as WasmBinding from "../wasm-binding/pkg/bandersnatch_wasm";
+import type * as WasmBinding from "../wasm-binding/pkg/bandersnatch_wasm.js";
+import loadLocalWasm from "./local-wasm.js";
 import type { NativeBinding } from "./native.js";
 
 type WasmBindingType = typeof WasmBinding;
@@ -21,7 +22,7 @@ async function loadNativeBinding(): Promise<NativeBinding | null> {
 
   try {
     const native = await import("./native.js");
-    return native.loadNativeBinding();
+    return await native.loadNativeBinding();
   } catch (e) {
     nativeBindingError = `${e}`;
     return null;
@@ -32,6 +33,9 @@ async function loadWasmBinding(
   wasmModule?: WasmBinding.InitInput | Promise<WasmBinding.InitInput>
 ): Promise<WasmBindingType> {
   const wasmBindingModule = await import("../wasm-binding/pkg/bandersnatch_wasm.js");
+  if (wasmModule === undefined && isNode()) {
+    wasmModule = await loadLocalWasm();
+  }
   await wasmBindingModule.default({ module_or_path: wasmModule });
   return wasmBindingModule;
 }

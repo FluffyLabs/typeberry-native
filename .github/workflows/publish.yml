@@ -20,9 +20,11 @@ jobs:
   verify-source:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event_name == 'release' && github.event.release.tag_name || github.sha }}
+      - uses: ./.github/actions/setup-node
+        if: github.event_name == 'release'
       - name: Verify release version
         if: github.event_name == 'release'
         run: |
@@ -38,18 +40,19 @@ jobs:
     needs: verify-source
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event_name == 'release' && github.event.release.tag_name || github.sha }}
-      - name: Use Node.js
-        uses: actions/setup-node@v6
+      - uses: ./.github/actions/setup-node
         with:
-          node-version: 24
-          cache: 'npm'
+          cache: npm
       - name: Install deps
         run: npm ci
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
       - name: Install wasm-pack
-        run: cargo install wasm-pack
+        run: cargo install wasm-pack --version 0.15.1 --locked
       - name: Build WASM library
         run: npm run build --workspaces --if-present
       - name: Upload WASM artifacts
@@ -78,13 +81,10 @@ jobs:
     name: Build native - ${{ matrix.settings.target }}
 
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event_name == 'release' && github.event.release.tag_name || github.sha }}
-      - name: Use Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24
+      - uses: ./.github/actions/setup-node
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
@@ -105,15 +105,12 @@ jobs:
       id-token: write
       contents: read
     steps:
-      - uses: actions/checkout@v6
+      - uses: actions/checkout@v7
         with:
           ref: ${{ github.event_name == 'release' && github.event.release.tag_name || github.sha }}
-      - name: Use Node.js
-        uses: actions/setup-node@v6
+      - uses: ./.github/actions/setup-node
         with:
-          node-version: 24
           registry-url: "https://registry.npmjs.org"
-          cache: 'npm'
       - name: Install deps
         run: npm ci
 

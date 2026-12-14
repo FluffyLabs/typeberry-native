@@ -13,18 +13,18 @@ jobs:
     runs-on: ubuntu-latest
 
     steps:
-      - uses: actions/checkout@v6
-      - name: Use Node.js
-        uses: actions/setup-node@v6
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-node
         with:
-          node-version: 24
-          cache: 'npm'
+          cache: npm
       - name: Install deps
         run: npm ci
-      - name: Use Rust
-        run: rustup component add rustfmt
+      - uses: dtolnay/rust-toolchain@stable
+        with:
+          targets: wasm32-unknown-unknown
+          components: rustfmt
       - name: Install wasm-pack
-        run: cargo install wasm-pack
+        run: cargo install wasm-pack --version 0.15.1 --locked
       - name: Check formatting
         run: npm run lint --workspaces --if-present
       - name: Run tests
@@ -33,6 +33,8 @@ jobs:
         run: npm run build --workspaces --if-present
       - name: Build final bundle
         run: npm run build
+      - name: Test bundle and WASM fallback
+        run: npm run test:bundle
 
   build-native:
     strategy:
@@ -48,11 +50,8 @@ jobs:
     name: Build native - ${{ matrix.settings.target }}
 
     steps:
-      - uses: actions/checkout@v6
-      - name: Use Node.js
-        uses: actions/setup-node@v6
-        with:
-          node-version: 24
+      - uses: actions/checkout@v7
+      - uses: ./.github/actions/setup-node
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
