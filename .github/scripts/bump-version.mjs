@@ -11,6 +11,7 @@ const packagePaths = [
   "package.json",
   "bandersnatch/package.json",
   "bandersnatch/npm/darwin-arm64/package.json",
+  "bandersnatch/npm/linux-arm64-gnu/package.json",
   "bandersnatch/npm/linux-x64-gnu/package.json",
   "native/package.json",
 ];
@@ -21,6 +22,7 @@ const cargoManifestPaths = [
 ];
 const nativePackages = [
   "@typeberry/bandersnatch-native-darwin-arm64",
+  "@typeberry/bandersnatch-native-linux-arm64-gnu",
   "@typeberry/bandersnatch-native-linux-x64-gnu",
 ];
 
@@ -81,6 +83,7 @@ const lockPackages = [
   "",
   "bandersnatch",
   "bandersnatch/npm/darwin-arm64",
+  "bandersnatch/npm/linux-arm64-gnu",
   "bandersnatch/npm/linux-x64-gnu",
   "native",
 ];

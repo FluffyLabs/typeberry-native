@@ -73,6 +73,9 @@ jobs:
           - host: macos-latest
             target: aarch64-apple-darwin
             package: darwin-arm64
+          - host: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            package: linux-arm64-gnu
           - host: ubuntu-latest
             target: x86_64-unknown-linux-gnu
             package: linux-x64-gnu
@@ -126,6 +129,12 @@ jobs:
           name: bindings-aarch64-apple-darwin
           path: bandersnatch/npm/darwin-arm64/
 
+      - name: Download linux-arm64-gnu native
+        uses: actions/download-artifact@v8
+        with:
+          name: bindings-aarch64-unknown-linux-gnu
+          path: bandersnatch/npm/linux-arm64-gnu/
+
       - name: Download linux-x64-gnu native
         uses: actions/download-artifact@v8
         with:
@@ -165,6 +174,7 @@ jobs:
 
           for (const pkgPath of [
             'bandersnatch/npm/darwin-arm64/package.json',
+            'bandersnatch/npm/linux-arm64-gnu/package.json',
             'bandersnatch/npm/linux-x64-gnu/package.json'
           ]) {
             const pkg = JSON.parse(fs.readFileSync(pkgPath));
@@ -208,6 +218,7 @@ jobs:
           }
 
           publish_package "bandersnatch/npm/darwin-arm64" "darwin-arm64 platform package"
+          publish_package "bandersnatch/npm/linux-arm64-gnu" "linux-arm64-gnu platform package"
           publish_package "bandersnatch/npm/linux-x64-gnu" "linux-x64-gnu platform package"
 
       - name: Publish main package
