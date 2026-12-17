@@ -22,6 +22,10 @@ case "$TARGET" in
     package="darwin-arm64"
     lib_ext="dylib"
     ;;
+  aarch64-unknown-linux-gnu)
+    package="linux-arm64-gnu"
+    lib_ext="so"
+    ;;
   x86_64-unknown-linux-gnu)
     package="linux-x64-gnu"
     lib_ext="so"

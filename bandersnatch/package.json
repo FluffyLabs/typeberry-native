@@ -36,6 +36,7 @@
   },
   "optionalDependencies": {
     "@typeberry/bandersnatch-native-darwin-arm64": "0.6.0",
+    "@typeberry/bandersnatch-native-linux-arm64-gnu": "0.6.0",
     "@typeberry/bandersnatch-native-linux-x64-gnu": "0.6.0"
   },
   "devDependencies": {
@@ -47,6 +48,7 @@
     "build:ts": "tsc",
     "build": "npm run build:wasm && npm run build:ts && npm run build:native",
     "lint": "cargo fmt --all --check -q",
-    "test": "cargo test --verbose"
+    "test": "cargo test --verbose",
+    "test:native": "node --test native.test.mjs"
   }
 }

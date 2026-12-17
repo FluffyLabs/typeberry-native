@@ -48,6 +48,20 @@ export interface NativeBinding {
   ) => Uint8Array;
 }
 
+const platformBindings: Record<string, Record<string, string>> = {
+  darwin: {
+    arm64: '@typeberry/bandersnatch-native-darwin-arm64',
+  },
+  linux: {
+    arm64: '@typeberry/bandersnatch-native-linux-arm64-gnu',
+    x64: '@typeberry/bandersnatch-native-linux-x64-gnu',
+  },
+};
+
+export function getNativePackageName(platform?: string, arch?: string): string | undefined {
+  return platform && arch ? platformBindings[platform]?.[arch] : undefined;
+}
+
 export async function loadNativeBinding(): Promise<NativeBinding> {
   const require = createRequire(import.meta.url);
 
@@ -59,16 +73,7 @@ export async function loadNativeBinding(): Promise<NativeBinding> {
   let nativeBinding: NativeBinding | null = null;
   let loadError: unknown = null;
 
-  const platformBindings: Record<string, Record<string, string>> = {
-    darwin: {
-      arm64: '@typeberry/bandersnatch-native-darwin-arm64',
-    },
-    linux: {
-      x64: '@typeberry/bandersnatch-native-linux-x64-gnu',
-    },
-  };
-
-  const platformArch = platform && arch ? platformBindings[platform]?.[arch] : undefined;
+  const platformArch = getNativePackageName(platform, arch);
   
   if (platformArch) {
     try {

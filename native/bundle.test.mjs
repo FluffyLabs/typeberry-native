@@ -7,15 +7,18 @@ import { pathToFileURL } from "node:url";
 import { bandersnatch, ed25519, initAll, reedSolomon } from "../dist/index.js";
 import bundle from "../dist/package.json" with { type: "json" };
 import workspace from "../package.json" with { type: "json" };
+import bandersnatchPkg from "../bandersnatch/package.json" with { type: "json" };
 import darwin from "../bandersnatch/npm/darwin-arm64/package.json" with { type: "json" };
-import linux from "../bandersnatch/npm/linux-x64-gnu/package.json" with { type: "json" };
+import linuxArm64 from "../bandersnatch/npm/linux-arm64-gnu/package.json" with { type: "json" };
+import linuxX64 from "../bandersnatch/npm/linux-x64-gnu/package.json" with { type: "json" };
 
 await initAll();
 
 test("optional native packages use the exact release version", () => {
-  for (const platform of [darwin, linux]) {
+  for (const platform of [darwin, linuxArm64, linuxX64]) {
     assert.equal(platform.version, bundle.version);
     assert.equal(bundle.optionalDependencies[platform.name], platform.version);
+    assert.equal(bandersnatchPkg.optionalDependencies[platform.name], platform.version);
     assert.equal(workspace.optionalDependencies[platform.name], platform.version);
   }
 });

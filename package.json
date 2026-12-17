@@ -22,6 +22,7 @@
   "license": "MPL-2.0",
   "optionalDependencies": {
     "@typeberry/bandersnatch-native-darwin-arm64": "0.6.0",
+    "@typeberry/bandersnatch-native-linux-arm64-gnu": "0.6.0",
     "@typeberry/bandersnatch-native-linux-x64-gnu": "0.6.0"
   },
   "devDependencies": {

@@ -43,8 +43,13 @@ jobs:
         settings:
           - host: macos-latest
             target: aarch64-apple-darwin
+            package: darwin-arm64
+          - host: ubuntu-24.04-arm
+            target: aarch64-unknown-linux-gnu
+            package: linux-arm64-gnu
           - host: ubuntu-latest
             target: x86_64-unknown-linux-gnu
+            package: linux-x64-gnu
 
     runs-on: ${{ matrix.settings.host }}
     name: Build native - ${{ matrix.settings.target }}
@@ -52,15 +57,23 @@ jobs:
     steps:
       - uses: actions/checkout@v7
       - uses: ./.github/actions/setup-node
+        with:
+          cache: npm
+      - name: Install deps
+        run: npm ci
       - name: Install Rust
         uses: dtolnay/rust-toolchain@stable
         with:
           targets: ${{ matrix.settings.target }}
+      - name: Run native crate tests
+        run: npm run test -w @typeberry/bandersnatch
       - name: Build
         run: npm run build:native --workspaces --if-present -- ${{ matrix.settings.target }}
+      - name: Test native binding
+        run: npm run test:native -w @typeberry/bandersnatch
       - name: Upload artifact
         uses: actions/upload-artifact@v7
         with:
           name: bindings-${{ matrix.settings.target }}
-          path: bandersnatch/npm/*/*.node
+          path: bandersnatch/npm/${{ matrix.settings.package }}/*.node
           if-no-files-found: error
